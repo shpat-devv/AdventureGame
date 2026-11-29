@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 3,
   "targets": {
     "net10.0": {}
   },
@@ -8,19 +8,19 @@
     "net10.0": []
   },
   "packageFolders": {
-    "/Users/shpatdev/.nuget/packages/": {}
+    "/home/craig/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/shpatdev/RiderProjects/AdventureGame/AdventureGame/AdventureGame.csproj",
+      "projectUniqueName": "/home/craig/RiderProjects/AdventureGame/AdventureGame/AdventureGame.csproj",
       "projectName": "AdventureGame",
-      "projectPath": "/Users/shpatdev/RiderProjects/AdventureGame/AdventureGame/AdventureGame.csproj",
-      "packagesPath": "/Users/shpatdev/.nuget/packages/",
-      "outputPath": "/Users/shpatdev/RiderProjects/AdventureGame/AdventureGame/obj/",
+      "projectPath": "/home/craig/RiderProjects/AdventureGame/AdventureGame/AdventureGame.csproj",
+      "packagesPath": "/home/craig/.nuget/packages/",
+      "outputPath": "/home/craig/RiderProjects/AdventureGame/AdventureGame/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/shpatdev/.nuget/NuGet/NuGet.Config"
+        "/home/craig/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
@@ -45,7 +45,7 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.400"
+      "SdkAnalysisLevel": "10.0.100"
     },
     "frameworks": {
       "net10.0": {
@@ -62,12 +62,18 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
+        "downloadDependencies": [
+          {
+            "name": "Microsoft.AspNetCore.App.Ref",
+            "version": "[10.0.14, 10.0.14]"
+          }
+        ],
         "frameworkReferences": {
           "Microsoft.NETCore.App": {
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/Users/shpatdev/.dotnet/sdk/10.0.402/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.114/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

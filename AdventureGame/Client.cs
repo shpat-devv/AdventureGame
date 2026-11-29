@@ -59,8 +59,6 @@ public static class Client
     {
         try
         {
-
-
             using var request = new HttpRequestMessage(HttpMethod.Get, Url + "api/user/login/");
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _userToken);
             var responseBody = await UserHttpClient.SendAsync(request);
@@ -76,11 +74,24 @@ public static class Client
             Console.WriteLine("An error occurred while processing your request.\n");
         }
     }
-
-    //TODO:
+    
     public static async Task ListCharacters()
     {
-        
+        try
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, Url + "api/characters/");
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _userToken);
+            var responseBody = await UserHttpClient.SendAsync(request);
+
+            if (responseBody.IsSuccessStatusCode)
+            {
+                Console.WriteLine(responseBody.Content.ReadAsStringAsync().Result);
+            }
+        }
+        catch
+        {
+            Console.WriteLine("An error occurred while processing your request.\n");
+        }
     }
 
     public static async Task FindCharacter()

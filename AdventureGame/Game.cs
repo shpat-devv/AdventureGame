@@ -2,20 +2,6 @@ namespace AdventureGame;
 
 public static class Game
 {
-    
-    /*
-     * Welcome user
-     * List options
-     *
-     * List
-     * On list, list user characters
-     *
-     * Waiting
-     * On wait, wait for server to give user a character
-     */
-    
-    
-    
     public static async Task Start()
     {
         Console.WriteLine("Welcome to Adventure Game!");
