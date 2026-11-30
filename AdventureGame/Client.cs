@@ -96,7 +96,30 @@ public static class Client
 
     public static async Task FindCharacter()
     {
-        
-    }
+      Character character = await GenerateCharacter.Wait();
+      
+      try
+      {
+          var jsonBody = JsonSerializer.Serialize(character);
+          var content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+          using var request = new HttpRequestMessage(HttpMethod.Post, Url + "api/characters/");
+          request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _userToken);
+          request.Content = content;
 
+          Console.WriteLine($"Uploading character: {character.Name}");
+    
+          var responseBody = await UserHttpClient.SendAsync(request);
+
+          if (responseBody.IsSuccessStatusCode)
+          {
+              Console.WriteLine(responseBody.Content.ReadAsStringAsync().Result);
+          }
+      }
+      catch
+      {
+          Console.WriteLine("An error occurred while processing your request.\n");
+      }
+    }
+    
+    
 }
