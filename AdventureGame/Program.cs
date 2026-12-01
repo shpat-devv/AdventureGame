@@ -11,10 +11,12 @@ namespace AdventureGame
         {
             while (true)
             {
+                Console.Clear();
+                
                 if (!_loggedIn) 
                     await InitializeLogin();
 
-                Console.WriteLine("Welcome to the Adventure Game!\n");
+                Console.WriteLine("How would you like to proceed?\n");
                 var userChoice = DisplayOptions();
                 
                 if (userChoice == -1)
@@ -47,6 +49,7 @@ namespace AdventureGame
         {
             while (true)
             {
+                Console.Clear();
                 _user = GetUserCreds();
 
                 if (string.IsNullOrEmpty(_user.Username) || string.IsNullOrEmpty(_user.Password))

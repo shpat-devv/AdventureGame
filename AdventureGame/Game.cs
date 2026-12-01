@@ -4,10 +4,12 @@ public static class Game
 {
     public static async Task Start()
     {
+        Console.Clear();
         Console.WriteLine("Welcome to Adventure Game!");
         
         while (true)
         {
+            Console.Clear();
             var userChoice = DisplayOptions();
             
             if (userChoice == 1)
