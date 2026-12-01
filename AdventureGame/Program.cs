@@ -15,7 +15,7 @@ namespace AdventureGame
                 
                 if (!_loggedIn) 
                     await InitializeLogin();
-
+                
                 Console.WriteLine("How would you like to proceed?\n");
                 var userChoice = DisplayOptions();
                 
@@ -28,6 +28,8 @@ namespace AdventureGame
                     await Game.Start();
                 else if (userChoice == 3)
                     break;
+                
+                Console.ReadKey();
             }
         }
         
@@ -78,7 +80,11 @@ namespace AdventureGame
             
                 else
                     Console.WriteLine("Invalid input. Please enter 'L' or 'R'.\n");
+                
+                Console.ReadKey();
             }
+            
+            Console.Clear();
         }
         
         private static User GetUserCreds() 

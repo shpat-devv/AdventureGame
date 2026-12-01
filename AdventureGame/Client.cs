@@ -104,6 +104,7 @@ internal sealed class CharacterRequests : HttpRequestBase
 
             if (responseBody.IsSuccessStatusCode)
             {
+                //Pretty response
                 Console.WriteLine(await responseBody.Content.ReadAsStringAsync());
             }
         }
@@ -125,6 +126,7 @@ internal sealed class CharacterRequests : HttpRequestBase
 
           if (responseBody.IsSuccessStatusCode)
           {
+              //Waiting animation
               Console.WriteLine(await responseBody.Content.ReadAsStringAsync());
           }
       }
@@ -133,16 +135,36 @@ internal sealed class CharacterRequests : HttpRequestBase
           Console.WriteLine("An error occurred while processing your request.\n");
       }
     }
+    
+    public enum CharacterResult
+    {
+        Win,
+        Lose,
+        Draw
+    }
 
     public async Task Fight(int characterId)
     {
         try
         {
-            using var responseBody = await SendRequest(HttpMethod.Get, $"api/characters/fight/{characterId}", authenticated: true);
+            using var responseBody = await SendRequest(HttpMethod.Get, $"api/characters/fight/{characterId}",authenticated: true);
 
             if (responseBody.IsSuccessStatusCode)
             {
-                Console.WriteLine(await responseBody.Content.ReadAsStringAsync());
+                var result = await responseBody.Content.ReadAsStringAsync();
+
+                if (string.IsNullOrEmpty(result))
+                {
+                    Console.WriteLine("An error occurred while processing your request.\n");
+                }
+                else if (Enum.TryParse<CharacterResult>(result, true, out var fightResult))
+                {
+                    Console.WriteLine(fightResult);
+                }
+                else
+                {
+                    Console.WriteLine("An error occurred while processing your request.\n");
+                }
             }
         }
         catch
