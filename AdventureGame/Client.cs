@@ -120,6 +120,23 @@ public static class Client
           Console.WriteLine("An error occurred while processing your request.\n");
       }
     }
-    
-    
+
+    public static async Task Fight(int characterId)
+    {
+        try
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, Url + $"api/characters/fight/{characterId}");
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _userToken);
+            var responseBody = await UserHttpClient.SendAsync(request);
+
+            if (responseBody.IsSuccessStatusCode)
+            {
+                Console.WriteLine(responseBody.Content.ReadAsStringAsync().Result);
+            }
+        }
+        catch
+        {
+            Console.WriteLine("An error occurred while processing your request.\n");
+        }
+    }
 }
